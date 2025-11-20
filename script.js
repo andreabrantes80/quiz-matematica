@@ -18,8 +18,7 @@ function mostrarUltimaPontuacao() {
     msg.style.padding = "10px 20px";
     msg.style.borderRadius = "8px";
     msg.style.zIndex = "1000";
-      document.body.appendChild(msg);
-      mostrarJacarezinho();
+    document.body.appendChild(msg);
 
     setTimeout(() => {
       msg.remove();
