@@ -31,7 +31,38 @@ function mostrarUltimaPontuacao() {
 
 function gerarPergunta() {
   const aleatorio = Math.random();
-  if (nivel === 1) {
+  if (pontuacao >= 150) {
+    // Escolhe entre operações mais difíceis
+    const tipo = Math.floor(Math.random() * 4); // 0:+, 1:-, 2:*, 3:^
+    switch (tipo) {
+      case 0: // soma com números grandes
+        num1 = Math.floor(Math.random() * 100) + 50;
+        num2 = Math.floor(Math.random() * 100) + 50;
+        operacao = "+";
+        resultado = num1 + num2;
+        break;
+      case 1: // subtração com números grandes
+        num1 = Math.floor(Math.random() * 200) + 50;
+        num2 = Math.floor(Math.random() * 200) + 50;
+        if (num1 < num2) [num1, num2] = [num2, num1];
+        operacao = "-";
+        resultado = num1 - num2;
+        break;
+      case 2: // multiplicação mais pesada
+        num1 = Math.floor(Math.random() * 20) + 10;
+        num2 = Math.floor(Math.random() * 20) + 10;
+        operacao = "*";
+        resultado = num1 * num2;
+        break;
+      case 3: // potência simples
+        num1 = Math.floor(Math.random() * 5) + 2; // base
+        num2 = Math.floor(Math.random() * 3) + 2; // expoente
+        operacao = "^";
+        resultado = Math.pow(num1, num2);
+        break;
+    }
+
+  } else if (nivel === 1) {
     num1 = Math.floor(Math.random() * 10) + 1;
     num2 = Math.floor(Math.random() * 10) + 1;
     operacao = aleatorio < 0.5 ? "+" : "-";
@@ -78,6 +109,28 @@ function verificarResposta() {
 
   if (respostaUsuario === resultado) {
     pontuacao += 10;
+
+    // 🎉 Mensagem especial ao atingir 15 acertos (150 pontos)
+    if (pontuacao === 150) {
+      const msg = document.createElement("div");
+      msg.textContent =
+        "🎉 Parabéns! Você atingiu 15 acertos e desbloqueou um novo nível mais difícil!";
+      msg.style.position = "fixed";
+      msg.style.top = "20px";
+      msg.style.left = "50%";
+      msg.style.transform = "translateX(-50%)";
+      msg.style.backgroundColor = "#4caf50";
+      msg.style.color = "#fff";
+      msg.style.padding = "10px 20px";
+      msg.style.borderRadius = "8px";
+      msg.style.zIndex = "1000";
+      document.body.appendChild(msg);
+
+      setTimeout(() => {
+        msg.remove();
+      }, 5000);
+    }
+
     if (pontuacao % 100 === 0) {
       mostrarJacarezinho();
     }
