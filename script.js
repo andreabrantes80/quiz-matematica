@@ -35,7 +35,14 @@ function gerarPergunta() {
     num1 = Math.floor(Math.random() * 10) + 1;
     num2 = Math.floor(Math.random() * 10) + 1;
     operacao = aleatorio < 0.5 ? "+" : "-";
-    resultado = operacao === "+" ? num1 + num2 : num1 - num2;
+    if (operacao === "+") {
+      resultado = num1 + num2;
+    } else {
+      if (num1 < num2) {
+        [num1, num2] = [num2, num1];
+      }
+      resultado = num1 - num2;
+    }
   } else {
     operacao = aleatorio < 0.5 ? "*" : "/";
     if (operacao === "*") {
@@ -113,11 +120,10 @@ function reiniciarJogo() {
 
 function mostrarJacarezinho() {
   const container = document.getElementById("jacarezinho-container");
-  container.style.display = "block";
-
+  container.classList.add("show");
   setTimeout(() => {
-    container.style.display = "none";
-  }, 3000); // Mostra por 3 segundos
+    container.classList.remove("show");
+  }, 3000);
 }
 
 // Inicializa o jogo

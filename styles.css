@@ -91,3 +91,21 @@ button:hover {
     font-size: 0.95em;
   }
 }
+
+#jacarezinho-container {
+  display: none;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#jacarezinho-container.show {
+  display: block;
+  animation: fadeInOut 3s ease forwards;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: scale(0.8); }
+  10% { opacity: 1; transform: scale(1); }
+  90% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.8); }
+}
